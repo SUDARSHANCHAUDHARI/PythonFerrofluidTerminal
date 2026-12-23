@@ -222,7 +222,7 @@ def main():
    if not paused: frame(s,dt)
    try: nw,nh=shutil.get_terminal_size((w,h)); w,h=nw,nh
    except OSError: pass
-   if w<MIN_W or h<MIN_H: output='Make the terminal at least 40x16.'
+   if w<MIN_W or h<MIN_H: output='\x1b[H\x1b[2JMake the terminal at least 40x16.'
    else: output=ansi_frame(render(s,w,h),w,h,status(s,s.time,w,fps,paused))
    sys.stdout.write(output); sys.stdout.flush()
    if now-tick>=1: fps=1/max(dt,1e-9); tick=now
