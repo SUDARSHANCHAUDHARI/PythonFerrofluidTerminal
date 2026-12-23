@@ -227,6 +227,7 @@ def main():
    sys.stdout.write(output); sys.stdout.flush()
    if now-tick>=1: fps=1/max(dt,1e-9); tick=now
    time.sleep(max(0,1/30-(time.monotonic()-now)))
+ except KeyboardInterrupt: pass
  finally:
   termios.tcsetattr(0,termios.TCSADRAIN,old); sys.stdout.write('\x1b[?1006l\x1b[?1000l\x1b[?25h\x1b[?1049l'); sys.stdout.flush()
  return 0
