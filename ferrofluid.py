@@ -147,7 +147,7 @@ def ansi_frame(pix,w,h,lines):
   for a,b in zip(pix[2*y],pix[2*y+1]):
    if (a,b)!=last: o.append('\x1b[38;2;%d;%d;%dm\x1b[48;2;%d;%d;%dm▀'%(a+b)) ; last=(a,b)
    else:o.append('▀')
-  o.append('\r\n')
+  if y<h-3: o.append('\r\n')
  return ''.join(o)
 def status(s,t,w,fps,paused):
  a=('ferrofluid · %s · strength %.2f · height %.2f · spacing %.2f · rough %.2f'%(('magnet' if s.show else 'hidden'),s.strength,s.spike,s.spacing,s.rough))
